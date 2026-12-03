@@ -188,14 +188,12 @@ class AvailabilityCalendar {
 
         this.container.innerHTML = `
             <div class="calendar-widget-wrapper">
-                <!-- Hostex Sync Status Header -->
+                <!-- Calendar Header -->
                 <div class="calendar-header-bar flex-between">
                     <div>
-                        <span class="hostex-sync-badge">
-                            <span class="sync-dot"></span> Real-Time Calendar Sync
-                        </span>
-                        <p style="font-size: 0.8rem; color: var(--color-muted); margin-top: 4px;">
-                            Dates automatically updated in real time for direct bookings.
+                        <h2 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-text); margin: 0;">Select Your Stay Dates</h2>
+                        <p style="font-size: 0.82rem; color: var(--color-muted); margin-top: 4px;">
+                            Choose your check-in and check-out dates to view direct villa rates.
                         </p>
                     </div>
                     <div class="calendar-month-nav">
@@ -207,11 +205,11 @@ class AvailabilityCalendar {
                 <!-- Dual Month Grid -->
                 <div class="dual-calendar-grid">
                     <div class="month-container">
-                        <h4 class="month-title">${month1.toLocaleString('default', { month: 'long', year: 'numeric' })}</h4>
+                        <h3 class="month-title">${month1.toLocaleString('default', { month: 'long', year: 'numeric' })}</h3>
                         ${this.generateMonthHTML(month1)}
                     </div>
                     <div class="month-container">
-                        <h4 class="month-title">${month2.toLocaleString('default', { month: 'long', year: 'numeric' })}</h4>
+                        <h3 class="month-title">${month2.toLocaleString('default', { month: 'long', year: 'numeric' })}</h3>
                         ${this.generateMonthHTML(month2)}
                     </div>
                 </div>
