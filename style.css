@@ -636,7 +636,7 @@ img, video {
 }
 
 .subpage-banner.banner-villa {
-    background-image: url(../gallery/asset_web/rks-villa-private-pool-deck.webp);
+    background-image: url('gallery/asset_web/rks-villa-private-pool-deck.webp');
 }
 
 .subpage-banner.banner-experiences {
@@ -644,11 +644,17 @@ img, video {
 }
 
 .subpage-banner.banner-rates {
-    background-image: url(../gallery/asset_web/rks-villa-exterior-facade.webp);
+    background-image: url('gallery/asset_web/rks-villa-exterior-facade.webp');
 }
 
 .subpage-banner.banner-gallery {
-    background-image: url(../gallery/asset_web/rks-villa-aerial-drone-view.webp);
+    background-image: url('gallery/asset_web/rks-villa-aerial-drone-view.webp');
+}
+
+@media (max-width: 768px) {
+    .subpage-banner.banner-gallery {
+        background-image: url('gallery/asset_web/rks-villa-aerial-drone-view-mobile.webp');
+    }
 }
 
 .subpage-banner.banner-guide {
@@ -656,7 +662,7 @@ img, video {
 }
 
 .subpage-banner.banner-contact {
-    background-image: url(../gallery/asset_web/rks-villa-tropical-driveway-entrance.webp);
+    background-image: url('gallery/asset_web/rks-villa-tropical-driveway-entrance.webp');
 }
 
 .hero-video-bg {
