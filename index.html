@@ -440,7 +440,18 @@
         <!-- MINIMALIST HERO SECTION WITH FAST HERO LOOP VIDEO (DESKTOP) & STATIC TWILIGHT IMAGE (MOBILE) -->
         <section class="hero-wrapper">
             <style>
+                .hero-content .label-mini {
+                    background: rgba(11, 12, 16, 0.72);
+                    border: 1px solid rgba(240, 184, 39, 0.45);
+                    backdrop-filter: blur(6px);
+                }
+                .hero-subhead {
+                    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+                }
                 @media (max-width: 768px) {
+                    .hero-overlay {
+                        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.35) 0%, rgba(10, 10, 10, 0.48) 45%, rgba(10, 10, 10, 0.62) 85%, rgba(10, 10, 10, 0.78) 100%);
+                    }
                     #hero-video { display: none !important; }
                     #hero-mobile-poster {
                         animation: heroMobileSlowZoom 14s ease-in-out infinite alternate;
@@ -465,7 +476,7 @@
 
             <div class="hero-content">
                 <span class="label-mini reveal active" style="margin-bottom: 8px;">Siolim • North Goa</span>
-                <h1 class="hero-title reveal active">Your Own Private 4-BHK Luxury Villa in Goa</h1>
+                <h1 class="hero-title reveal active">Your Own Private <span style="white-space: nowrap;">4-BHK</span> Luxury Villa in Goa</h1>
                 <p class="hero-subhead reveal active">
                     Full private pool. Master suite soaking tub. Private chef on call. Zero shared spaces, just you,
                     your family, and Goa.

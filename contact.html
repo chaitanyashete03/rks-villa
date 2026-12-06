@@ -696,7 +696,7 @@
                         `👥 *Party:* ${guests}`,
                         message ? `💬 *Special Note:* ${message}` : null,
                         ``,
-                        `_Please confirm availability and share best direct direct rates._`
+                        `_Please confirm availability and share best direct rates._`
                     ].filter(Boolean).join('\n');
 
                     const waUrl = `https://wa.me/919970341234?text=${encodeURIComponent(waLines)}`;
@@ -713,7 +713,7 @@
                     feedback.style.background = 'rgba(240, 184, 39, 0.1)';
                     feedback.style.border = '1px solid rgba(240, 184, 39, 0.3)';
                     feedback.style.color = '#F0B827';
-                    feedback.innerHTML = '🔄 Processing your inquiry & preparing instant WhatsApp chat...';
+                    feedback.innerHTML = 'Processing your inquiry &amp; preparing instant WhatsApp chat...';
 
                     // Try Web3Forms submission in the background if key is provided
                     const formData = new FormData(form);
@@ -733,7 +733,7 @@
                     feedback.style.background = 'rgba(34, 197, 94, 0.15)';
                     feedback.style.border = '1px solid rgba(34, 197, 94, 0.4)';
                     feedback.style.color = '#86efac';
-                    feedback.innerHTML = `✅ <strong>Inquiry prepared!</strong> Opening WhatsApp to connect directly with Host Ravi...<br><a href="${waUrl}" target="_blank" style="display: inline-block; margin-top: 10px; color: #25D366; font-weight: 600; text-decoration: underline;">Click here if WhatsApp didn't open automatically</a>`;
+                    feedback.innerHTML = `<strong>Inquiry prepared!</strong> Opening WhatsApp to connect directly with Host Ravi...<br><a href="${waUrl}" target="_blank" style="display: inline-block; margin-top: 10px; color: #25D366; font-weight: 600; text-decoration: underline;">Click here if WhatsApp didn't open automatically</a>`;
 
                     // Trigger WhatsApp popup/new tab
                     setTimeout(() => {

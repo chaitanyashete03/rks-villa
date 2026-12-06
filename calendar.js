@@ -191,7 +191,7 @@ class AvailabilityCalendar {
                 <!-- Calendar Header -->
                 <div class="calendar-header-bar flex-between">
                     <div>
-                        <h2 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-text); margin: 0;">Select Your Stay Dates</h2>
+                        <h2 style="font-family: var(--font-serif); font-size: clamp(1.15rem, 4vw, 1.35rem); color: var(--color-text); margin: 0;">Select Your Stay Dates</h2>
                         <p style="font-size: 0.82rem; color: var(--color-muted); margin-top: 4px;">
                             Choose your check-in and check-out dates to view direct villa rates.
                         </p>
