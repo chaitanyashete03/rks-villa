@@ -437,11 +437,24 @@
     </div>
 
     <main>
-        <!-- MINIMALIST HERO SECTION WITH FAST HERO LOOP VIDEO -->
+        <!-- MINIMALIST HERO SECTION WITH FAST HERO LOOP VIDEO (DESKTOP) & STATIC TWILIGHT IMAGE (MOBILE) -->
         <section class="hero-wrapper">
+            <style>
+                @media (max-width: 768px) {
+                    #hero-video { display: none !important; }
+                    #hero-mobile-poster {
+                        animation: heroMobileSlowZoom 14s ease-in-out infinite alternate;
+                        will-change: transform;
+                    }
+                    @keyframes heroMobileSlowZoom {
+                        from { transform: scale(1); }
+                        to { transform: scale(1.06); }
+                    }
+                }
+            </style>
             <picture class="hero-poster-picture">
-                <source media="(max-width: 768px)" srcset="gallery/asset_web/rks-villa-aerial-drone-view-mobile.webp" type="image/webp">
-                <img id="hero-mobile-poster" class="hero-video-bg hero-poster-fallback" src="gallery/asset_web/rks-villa-aerial-drone-view.webp" alt="RK's Villa Aerial View" fetchpriority="high" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+                <source media="(max-width: 768px)" srcset="gallery/asset_web/rks-villa-twilight-pool-hero-mobile.webp" type="image/webp">
+                <img id="hero-mobile-poster" class="hero-video-bg hero-poster-fallback" src="gallery/asset_web/rks-villa-twilight-pool-hero.webp" alt="RK's Villa Twilight Private Pool View" fetchpriority="high" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
             </picture>
 
             <video id="hero-video" class="hero-video-bg" autoplay loop muted playsinline preload="none" style="z-index: 1;">
@@ -505,9 +518,8 @@
         </section>
 
         <!-- SECTION 1: 2-COLUMN INTRO & STATS -->
-        <section class="section-py section-dark-alternate" style="position: relative; overflow: hidden;">
-            <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(11, 12, 16, 0.68), rgba(11, 12, 16, 0.68)), url('gallery/asset_web/rks-villa-exterior-facade-pool-veranda.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.68; pointer-events: none; z-index: 0;"></div>
-            <div class="container" style="position: relative; z-index: 1;">
+        <section class="section-py section-dark-alternate">
+            <div class="container">
                 <div class="grid-2" style="align-items: center;">
                     <div class="villa-images reveal active">
                         <div class="villa-img-large">
@@ -572,8 +584,9 @@
 
         <!-- SECTION 2: VIRTUAL TOUR TEASER -->
         <section id="virtual-tour-section" class="section-py"
-            style="background-color: #050505; border-bottom: 1px solid var(--color-border);">
-            <div class="container">
+            style="position: relative; overflow: hidden; background-color: #050505; border-bottom: 1px solid var(--color-border);">
+            <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(11, 12, 16, 0.68), rgba(11, 12, 16, 0.68)), url('gallery/asset_web/rks-villa-exterior-facade-pool-veranda.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.68; pointer-events: none; z-index: 0;"></div>
+            <div class="container" style="position: relative; z-index: 1;">
                 <div style="text-align: center; margin-bottom: 35px;" class="reveal active">
                     <span class="label-mini">4-Minute Walkthrough</span>
                     <h2 class="title-large">Virtual Villa Tour</h2>
@@ -1025,23 +1038,19 @@
                 lastScrollY = currentScrollY;
             }, { passive: true });
 
-            // Hero Feature Highlight Reel Controller & Smart Progressive Video Loader (Crystal-Clear 1080p)
+            // Hero Feature Highlight Reel Controller & Smart Progressive Video Loader (Desktop Only; Static Image on Mobile)
             const heroVideo = document.getElementById('hero-video');
             const highlightCards = document.querySelectorAll('.hero-highlight-card');
+            const isMobileHero = window.innerWidth <= 768;
 
-            // Autoplay crystal-clear Full HD loop: native 9:16 portrait on mobile, 16:9 widescreen on desktop
-            if (heroVideo) {
-                var isMobile = window.innerWidth <= 768;
-                // Native 1080x1920 9:16 portrait video on mobile (zero digital crop/zoom = crystal-clear clarity)
-                var vSrc = 'videos/hero-loop-optimized.mp4';
-                
-                var delay = isMobile ? 600 : 400;
+            // Load hero video only on desktop (> 768px); mobile stays on crisp static twilight pool WebP
+            if (heroVideo && !isMobileHero) {
                 setTimeout(function() {
-                    heroVideo.src = vSrc;
+                    heroVideo.src = 'videos/hero-loop-optimized.mp4';
                     heroVideo.muted = true;
                     heroVideo.setAttribute('playsinline', '');
                     heroVideo.play().catch(function() {});
-                }, delay);
+                }, 400);
             }
 
             let currentCardIdx = 0;
@@ -1062,7 +1071,7 @@
                     }
                 });
 
-                if (playVideo && heroVideo) {
+                if (playVideo && heroVideo && !isMobileHero) {
                     const videoSrc = highlightCards[currentCardIdx].dataset.video;
                     if (videoSrc) {
                         heroVideo.src = videoSrc;
@@ -1087,24 +1096,31 @@
                 }
             }
 
-            // When a video naturally ends, transition to the next highlight video immediately
-            if (heroVideo) {
+            // When a video naturally ends, transition to the next highlight video immediately (desktop only)
+            if (heroVideo && !isMobileHero) {
                 heroVideo.addEventListener('ended', () => {
                     activateHighlightCard(currentCardIdx + 1, true);
                 });
             }
 
-            // Manual user tap: switches card & resets 6s timer
+            // Manual user tap: switches card & resets 6s timer on desktop; scrolls to virtual tour on mobile
             highlightCards.forEach((card, index) => {
                 card.addEventListener('click', () => {
+                    if (isMobileHero) {
+                        const tour = document.getElementById('virtual-tour-section');
+                        if (tour) tour.scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    }
                     stopAutoCycle();
                     activateHighlightCard(index, true);
                     startAutoCycle();
                 });
             });
 
-            // Start continuous cycle after initial video loads
-            setTimeout(startAutoCycle, 2000);
+            // Start continuous cycle after initial video loads (desktop only)
+            if (!isMobileHero) {
+                setTimeout(startAutoCycle, 2000);
+            }
 
 
 
