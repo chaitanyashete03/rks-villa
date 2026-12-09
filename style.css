@@ -7,9 +7,9 @@
 /* 1. CSS VARIABLES & SYSTEM PRESETS */
 :root {
     /* Base Backgrounds (60%) */
-    --color-bg: #0B0C10;          /* Main layout background */
-    --color-card: #15181F;        /* Tier 1 elements (Amenity grid items, floor plan cards) */
-    --color-card-light: #1E212A;  /* Tier 2 elements (Form inputs, dark headers, active tabs) */
+    --color-bg: #0B0A09;          /* Main layout background */
+    --color-card: #161412;        /* Tier 1 elements (Amenity grid items, floor plan cards) */
+    --color-card-light: #1F1C19;  /* Tier 2 elements (Form inputs, dark headers, active tabs) */
 
     /* Typography & Layout (30%) */
     --color-text: #F7F7F7;        /* Headings, pricing figures, main menus */
@@ -40,13 +40,13 @@
 /* LUXURY GOLD TEXT SELECTION (Replaces ugly browser default blue) */
 ::selection {
     background-color: #F0B827 !important;
-    color: #0B0C10 !important;
+    color: #0B0A09 !important;
     text-shadow: none !important;
 }
 
 ::-moz-selection {
     background-color: #F0B827 !important;
-    color: #0B0C10 !important;
+    color: #0B0A09 !important;
     text-shadow: none !important;
 }
 
@@ -336,7 +336,7 @@ img, video {
 }
 
 .header-wrapper.scrolled {
-    background: rgba(11, 12, 16, 0.85);
+    background: rgba(11, 10, 9, 0.85);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -2699,7 +2699,7 @@ html, body {
         height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
         padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)) 16px !important;
         z-index: 9998 !important;
-        background: rgba(11, 12, 16, 0.88) !important;
+        background: rgba(11, 10, 9, 0.88) !important;
         backdrop-filter: blur(20px) saturate(180%) !important;
         -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
         border-top: 1px solid rgba(240, 184, 39, 0.22) !important;
@@ -3180,7 +3180,7 @@ body.menu-open .mobile-sticky-cta-bar {
 }
 
 ::-webkit-scrollbar-track {
-    background: #0B0C10;
+    background: #0B0A09;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -3196,7 +3196,7 @@ body.menu-open .mobile-sticky-cta-bar {
 /* Firefox Scrollbar Support */
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(240, 184, 39, 0.30) #0B0C10;
+    scrollbar-color: rgba(240, 184, 39, 0.30) #0B0A09;
 }
 
 /* SLEEK MODAL DIALOG SCROLLBAR */
@@ -3413,7 +3413,7 @@ html.page-loaded body {
 .header-soundscape-btn:hover .soundscape-btn-icon,
 .header-soundscape-btn.is-playing .soundscape-btn-icon {
     background: var(--color-gold);
-    color: #0B0C10;
+    color: #0B0A09;
 }
 
 /* Equalizer visualizer bars - Gentle, smooth breathing rhythm */
@@ -3573,7 +3573,7 @@ html.page-loaded body {
     gap: 6px;
     padding: 8px 16px;
     background: linear-gradient(135deg, var(--color-gold), #F8CB4F);
-    color: #0B0C10;
+    color: #0B0A09;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.03em;
