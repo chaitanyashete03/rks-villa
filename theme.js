@@ -102,6 +102,52 @@
     }, { passive: true });
   }
 
+  /* FEATURE 4: STAGGERED MENU DRAWER (Vanilla GSAP-style Transition) */
+  function initStaggeredMenu() {
+    var overlay = document.getElementById("mobile-menu-overlay");
+    if (!overlay || overlay.dataset.smReady) return;
+    overlay.dataset.smReady = "1";
+
+    // Create 2 staggered underlay layers (Gold -> Warm Espresso Charcoal)
+    var prelayers = document.createElement("div");
+    prelayers.className = "sm-prelayers";
+    prelayers.setAttribute("aria-hidden", "true");
+    prelayers.innerHTML =
+      '<div class="sm-prelayer sm-prelayer-1"></div>' +
+      '<div class="sm-prelayer sm-prelayer-2"></div>';
+    if (overlay.parentNode) {
+      overlay.parentNode.insertBefore(prelayers, overlay);
+    }
+
+    // Wrap nav links for masked staggered slide-up
+    var links = overlay.querySelectorAll(".mobile-nav-link");
+    links.forEach(function (link, idx) {
+      if (link.dataset.smEnhanced) return;
+      link.dataset.smEnhanced = "1";
+      var labelText = link.textContent.trim();
+      link.innerHTML =
+        '<span class="sm-item-wrap"><span class="sm-item-label" style="--sm-delay:' + (180 + idx * 55) + 'ms">' + labelText + '</span></span>';
+    });
+
+    // Keep prelayers & Escape key synced with existing .active toggle on all pages
+    var syncState = function () {
+      var isOpen = overlay.classList.contains("active");
+      prelayers.classList.toggle("active", isOpen);
+      overlay.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    };
+
+    var observer = new MutationObserver(syncState);
+    observer.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+    syncState();
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && overlay.classList.contains("active")) {
+        var closeBtn = document.getElementById("close-menu-btn");
+        if (closeBtn) closeBtn.click();
+      }
+    });
+  }
+
   function init() {
     initScrollAnimations();
     initPageTransitions();
@@ -109,6 +155,7 @@
   }
 
   function scheduleInit() {
+    initStaggeredMenu();
     if ("requestIdleCallback" in window) {
       requestIdleCallback(init, { timeout: 1200 });
     } else {
