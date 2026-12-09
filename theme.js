@@ -126,7 +126,7 @@
       link.dataset.smEnhanced = "1";
       var labelText = link.textContent.trim();
       link.innerHTML =
-        '<span class="sm-item-wrap"><span class="sm-item-label" style="--sm-delay:' + (180 + idx * 55) + 'ms">' + labelText + '</span></span>';
+        '<span class="sm-item-wrap"><span class="sm-item-label" style="--sm-delay:' + (110 + idx * 35) + 'ms">' + labelText + '</span></span>';
     });
 
     // Keep prelayers & Escape key synced with existing .active toggle on all pages
