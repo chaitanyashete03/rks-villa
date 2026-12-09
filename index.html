@@ -440,6 +440,19 @@
         <!-- MINIMALIST HERO SECTION WITH FAST HERO LOOP VIDEO (DESKTOP) & STATIC TWILIGHT IMAGE (MOBILE) -->
         <section class="hero-wrapper">
             <style>
+                #hero-mobile-poster,
+                #hero-video {
+                    filter: brightness(1.16) saturate(1.22) contrast(1.04);
+                }
+                .hero-overlay {
+                    background: linear-gradient(
+                        to bottom,
+                        rgba(10, 10, 10, 0.10) 0%,
+                        rgba(10, 10, 10, 0.02) 35%,
+                        rgba(10, 10, 10, 0.22) 75%,
+                        rgba(10, 10, 10, 0.52) 100%
+                    );
+                }
                 .hero-content .label-mini {
                     background: rgba(11, 10, 9, 0.72);
                     border: 1px solid rgba(240, 184, 39, 0.45);
@@ -450,7 +463,7 @@
                 }
                 @media (max-width: 768px) {
                     .hero-overlay {
-                        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.35) 0%, rgba(10, 10, 10, 0.48) 45%, rgba(10, 10, 10, 0.62) 85%, rgba(10, 10, 10, 0.78) 100%);
+                        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.18) 0%, rgba(10, 10, 10, 0.24) 45%, rgba(10, 10, 10, 0.40) 85%, rgba(10, 10, 10, 0.62) 100%);
                     }
                     #hero-video { display: none !important; }
                     #hero-mobile-poster {
