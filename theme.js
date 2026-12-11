@@ -102,11 +102,23 @@
     }, { passive: true });
   }
 
-  /* FEATURE 4: STAGGERED MENU DRAWER (Vanilla GSAP-style Transition) */
+  /* FEATURE 4: STAGGERED MENU DRAWER (Mobile-Optimised Layered Slide & Animated Hamburger) */
   function initStaggeredMenu() {
     var overlay = document.getElementById("mobile-menu-overlay");
     if (!overlay || overlay.dataset.smReady) return;
     overlay.dataset.smReady = "1";
+
+    var mobileBtn = document.getElementById("mobile-menu-btn");
+    if (mobileBtn && !mobileBtn.dataset.hmReady) {
+      mobileBtn.dataset.hmReady = "1";
+      mobileBtn.setAttribute("aria-expanded", "false");
+      mobileBtn.innerHTML =
+        '<span class="hm-lines" aria-hidden="true">' +
+          '<span class="hm-line hm-line-1"></span>' +
+          '<span class="hm-line hm-line-2"></span>' +
+          '<span class="hm-line hm-line-3"></span>' +
+        '</span>';
+    }
 
     // Create 2 staggered underlay layers (Gold -> Warm Espresso Charcoal)
     var prelayers = document.createElement("div");
@@ -126,25 +138,93 @@
       link.dataset.smEnhanced = "1";
       var labelText = link.textContent.trim();
       link.innerHTML =
-        '<span class="sm-item-wrap"><span class="sm-item-label" style="--sm-delay:' + (110 + idx * 35) + 'ms">' + labelText + '</span></span>';
+        '<span class="sm-item-wrap"><span class="sm-item-label" style="--sm-delay:' + (95 + idx * 40) + 'ms">' + labelText + '</span></span>';
     });
 
-    // Keep prelayers & Escape key synced with existing .active toggle on all pages
+    // Keep prelayers, hamburger icon state & aria-expanded synced with .active
     var syncState = function () {
       var isOpen = overlay.classList.contains("active");
       prelayers.classList.toggle("active", isOpen);
       overlay.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      if (mobileBtn) {
+        mobileBtn.classList.toggle("is-open", isOpen);
+        mobileBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
     };
 
     var observer = new MutationObserver(syncState);
     observer.observe(overlay, { attributes: true, attributeFilter: ["class"] });
     syncState();
 
+    // Mobile swipe-right-to-close gesture
+    var touchStartX = 0;
+    var touchStartY = 0;
+    overlay.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    overlay.addEventListener("touchend", function (e) {
+      if (!overlay.classList.contains("active") || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+      if (dx > 70 && dy < 60) {
+        var closeBtn = document.getElementById("close-menu-btn");
+        if (closeBtn) closeBtn.click();
+      }
+    }, { passive: true });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && overlay.classList.contains("active")) {
         var closeBtn = document.getElementById("close-menu-btn");
         if (closeBtn) closeBtn.click();
       }
+    });
+  }
+
+  /* FEATURE 5: PILLNAV DESKTOP CAPSULE & RISING FILL */
+  function initPillNav() {
+    var nav = document.querySelector("#site-header .nav-links");
+    if (!nav || nav.dataset.pnReady) return;
+    nav.dataset.pnReady = "1";
+
+    var links = nav.querySelectorAll("a");
+    links.forEach(function (link) {
+      if (link.dataset.pnEnhanced) return;
+      link.dataset.pnEnhanced = "1";
+      var label = link.textContent.trim();
+      link.innerHTML =
+        '<span class="pn-fill" aria-hidden="true"></span>' +
+        '<span class="pn-face">' + label + '</span>' +
+        '<span class="pn-face-alt" aria-hidden="true">' + label + '</span>';
+    });
+
+    var measureFills = function () {
+      links.forEach(function (link) {
+        var w = link.offsetWidth;
+        var h = link.offsetHeight;
+        if (!w || !h) return;
+        var reach = Math.ceil(2 * Math.sqrt(Math.pow(w / 2, 2) + Math.pow(h, 2))) + 4;
+        link.style.setProperty("--pn-fill", reach + "px");
+      });
+    };
+
+    measureFills();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(measureFills).observe(nav);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureFills).catch(function () {});
+    }
+
+    // Subtle FluidGlass cursor-following specular reflection on the navbar capsule
+    nav.addEventListener("pointermove", function (e) {
+      var rect = nav.getBoundingClientRect();
+      var x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      nav.style.setProperty("--fg-x", x.toFixed(1) + "%");
+    }, { passive: true });
+    nav.addEventListener("pointerleave", function () {
+      nav.style.setProperty("--fg-x", "50%");
     });
   }
 
@@ -156,6 +236,7 @@
 
   function scheduleInit() {
     initStaggeredMenu();
+    initPillNav();
     if ("requestIdleCallback" in window) {
       requestIdleCallback(init, { timeout: 1200 });
     } else {
