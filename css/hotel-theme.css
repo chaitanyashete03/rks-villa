@@ -1,0 +1,142 @@
+/* RK's Villa — Clean Luxury Typography, Spacing & Motion Upgrade */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-gold: #B08D4C;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  font-size: 17.5px !important;
+  line-height: 1.6 !important;
+}
+
+h1, h2, h3, .title-large, .title-medium, .hero-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+}
+
+h1, .hero-title {
+  font-size: clamp(40px, 6vw, 72px) !important;
+  line-height: 1.08 !important;
+}
+
+h2, .title-large, .title-medium {
+  font-size: clamp(30px, 4vw, 48px) !important;
+  line-height: 1.15 !important;
+}
+
+.label-mini {
+  font-family: var(--font-sans) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+  color: #B08D4C !important;
+}
+
+.container {
+  max-width: 1200px !important;
+}
+
+.section-py {
+  padding-top: 96px !important;
+  padding-bottom: 96px !important;
+}
+
+@media (max-width: 768px) {
+  .section-py {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+}
+
+.amenity-card-custom,
+#faq .container > div > div {
+  border-radius: 16px !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.amenity-card-custom:hover,
+#faq .container > div > div:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+img:not(.brand-logo):not(.logo) {
+  border-radius: 16px;
+  transition: transform 0.6s ease;
+}
+
+.amenity-card-custom:hover img {
+  transform: scale(1.03);
+}
+
+.btn, .btn-primary, .btn-secondary {
+  border-radius: 999px !important;
+  transition: transform 0.25s ease !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px) !important;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile Sticky Bottom Bar */
+.mobile-sticky-bar {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(20, 18, 15, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(176, 141, 76, 0.35);
+  }
+  .mobile-sticky-price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #FAF7F2;
+  }
+  .mobile-sticky-price span {
+    color: #B08D4C;
+    font-weight: 700;
+  }
+  .mobile-sticky-wa {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #B08D4C;
+    color: #14120F;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+h1, .hero-title {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
